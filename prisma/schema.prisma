@@ -8,7 +8,7 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(uuid())
+  id            String    @id @default(cuid())
   email         String    @unique
   passwordHash  String
   role          String    // particulier, artisan, admin
@@ -48,7 +48,7 @@ model Artisan {
 }
 
 model Category {
-  id       String    @id @default(uuid())
+  id       String    @id @default(cuid())
   name     String    @unique
   iconUrl  String?
 
@@ -67,7 +67,7 @@ model ArtisanCategory {
 }
 
 model InterventionZone {
-  id        String  @id @default(uuid())
+  id        String  @id @default(cuid())
   artisanId String
   city      String
   latitude  Float
@@ -78,7 +78,7 @@ model InterventionZone {
 }
 
 model Document {
-  id          String   @id @default(uuid())
+  id          String   @id @default(cuid())
   userId      String
   type        String   // diploma, certificate, professional_card, work_photo
   fileUrl     String
@@ -89,7 +89,7 @@ model Document {
 }
 
 model ServiceRequest {
-  id          String   @id @default(uuid())
+  id          String   @id @default(cuid())
   clientId    String
   categoryId  String
   title       String
@@ -110,7 +110,7 @@ model ServiceRequest {
 }
 
 model Quote {
-  id                String   @id @default(uuid())
+  id                String   @id @default(cuid())
   requestId         String
   artisanId         String
   amount            Float
@@ -124,7 +124,7 @@ model Quote {
 }
 
 model Booking {
-  id            String   @id @default(uuid())
+  id            String   @id @default(cuid())
   quoteId       String   @unique
   clientId      String
   artisanId     String
@@ -140,7 +140,7 @@ model Booking {
 }
 
 model Payment {
-  id                    String   @id @default(uuid())
+  id                    String   @id @default(cuid())
   bookingId             String   @unique
   method                String   // card, paypal, on_site
   stripePaymentIntentId String?
@@ -154,7 +154,7 @@ model Payment {
 }
 
 model Message {
-  id         String   @id @default(uuid())
+  id         String   @id @default(cuid())
   senderId   String
   receiverId String
   requestId  String?
@@ -167,7 +167,7 @@ model Message {
 }
 
 model Review {
-  id           String   @id @default(uuid())
+  id           String   @id @default(cuid())
   bookingId    String   @unique
   reviewerId   String
   targetUserId String
@@ -179,4 +179,3 @@ model Review {
   reviewer     User     @relation("Reviewer", fields: [reviewerId], references: [id], onDelete: Cascade)
   targetUser   User     @relation("TargetUser", fields: [targetUserId], references: [id], onDelete: Cascade)
 }
-
