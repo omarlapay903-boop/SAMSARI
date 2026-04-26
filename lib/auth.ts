@@ -1,6 +1,11 @@
 import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret';
+
+export function hashPassword(password: string): string {
+  return bcrypt.hashSync(password, 10);
+}
 
 export function signToken(payload: object): string {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
