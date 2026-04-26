@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "title": "Samsari - Connectez-vous avec des Artisans Marocains",
+    "description": "Trouvez des artisans traditionnels vérifiés (maalems) partout au Maroc"
+  },
+  "nav": {
+    "home": "Accueil",
+    "findArtisans": "Trouver des Artisans",
+    "dashboard": "Tableau de Bord",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion"
+  },
+  "hero": {
+    "title": "Trouvez les Meilleurs Artisans au Maroc",
+    "subtitle": "Connectez-vous avec des maalems vérifiés pour tous vos besoins de rénovation",
+    "searchPlaceholder": "Rechercher par catégorie ou ville...",
+    "searchButton": "Rechercher"
+  },
+  "categories": {
+    "title": "Nos Services",
+    "subtitle": "Choisissez parmi une large gamme de services professionnels",
+    "zellige": "Zellige",
+    "platre": "Plâtre Sculpté",
+    "menuiserie": "Menuiserie Bois",
+    "ferronnerie": "Ferronnerie d'Art",
+    "tadelakt": "Tadelakt",
+    "peinture": "Peinture Traditionnelle",
+    "viewArtisans": "Voir les artisans →"
+  },
+  "featured": {
+    "title": "Artisans en Vedette",
+    "subtitle": "Professionnels les mieux notés dans votre région",
+    "viewProfile": "Voir le Profil",
+    "reviews": "avis"
+  },
+  "trust": {
+    "title": "Pourquoi Choisir Samsari ?",
+    "verified": "Artisans Vérifiés",
+    "verifiedDesc": "Tous les artisans sont vérifiés avec documents et contrôles d'antécédents",
+    "secure": "Paiements Sécurisés",
+    "secureDesc": "Payez en toute sécurité en ligne ou sur place avec notre système sécurisé",
+    "support": "Support 24/7",
+    "supportDesc": "Notre équipe est toujours là pour vous aider"
+  },
+  "login": {
+    "title": "Bon Retour",
+    "subtitle": "Connectez-vous à votre compte Samsari",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Connexion",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "register": "S'inscrire"
+  },
+  "register": {
+    "title": "Créer un Compte",
+    "subtitle": "Rejoignez Samsari en tant que propriétaire ou artisan",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "password": "Mot de passe",
+    "role": "Je suis un...",
+    "homeowner": "Propriétaire",
+    "artisan": "Artisan",
+    "submit": "Créer un Compte",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "login": "Connexion"
+  },
+  "search": {
+  "title": "Trouver des Artisans",
+  "filters": "Filtres",
+  "category": "Catégorie",
+  "city": "Ville",
+  "allCategories": "Toutes les Catégories",
+  "placeholder": "Ville ou quartier",
+  "button": "Rechercher",
+  "results": "artisans trouvés",
+  "noResults": "Aucun artisan trouvé",
+  "verified": "Vérifié",
+  "yearsExp": "années d'expérience"
+  },
+  "artisan": {
+    "profile": "Profil",
+    "about": "À propos",
+    "services": "Services",
+    "reviews": "avis",
+    "contact": "Contact",
+    "bookNow": "Réserver",
+    "sendMessage": "Envoyer un Message",
+    "yearsExperience": "années d'expérience",
+    "interventionZones": "zones d'intervention",
+    "noReviews": "Pas encore d'avis",
+    "noDescription": "Aucune description pour le moment.",
+    "notFound": "Artisan non trouvé",
+    "closeChat": "Fermer le Chat",
+    "reviewsTitle": "Avis"
+  },
+  "language": {
+    "title": "Langue",
+    "en": "Anglais",
+    "fr": "Français",
+    "ar": "Arabe"
+  }
+}
+

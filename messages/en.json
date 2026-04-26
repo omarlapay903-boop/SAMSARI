@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "title": "Samsari - Connect with Moroccan Artisans",
+    "description": "Find verified traditional artisans (maalems) across Morocco"
+  },
+  "nav": {
+    "home": "Home",
+    "findArtisans": "Find Artisans",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "hero": {
+    "title": "Find the Best Artisans in Morocco",
+    "subtitle": "Connect with verified maalems for all your home improvement needs",
+    "searchPlaceholder": "Search by category or city...",
+    "searchButton": "Search"
+  },
+  "categories": {
+    "title": "Our Services",
+    "subtitle": "Choose from a wide range of professional services",
+    "zellige": "Zellige",
+    "platre": "Sculpted Plaster",
+    "menuiserie": "Wood Carpentry",
+    "ferronnerie": "Artistic Ironwork",
+    "tadelakt": "Tadelakt",
+    "peinture": "Traditional Painting",
+    "viewArtisans": "View artisans →"
+  },
+  "featured": {
+    "title": "Featured Artisans",
+    "subtitle": "Top-rated professionals in your area",
+    "viewProfile": "View Profile",
+    "reviews": "reviews"
+  },
+  "trust": {
+    "title": "Why Choose Samsari?",
+    "verified": "Verified Artisans",
+    "verifiedDesc": "All artisans are verified with documents and background checks",
+    "secure": "Secure Payments",
+    "secureDesc": "Pay safely online or on-site with our secure system",
+    "support": "24/7 Support",
+    "supportDesc": "Our team is always here to help you"
+  },
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Login to your Samsari account",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Login",
+    "noAccount": "Don't have an account?",
+    "register": "Register"
+  },
+  "register": {
+    "title": "Create Account",
+    "subtitle": "Join Samsari as a homeowner or artisan",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "role": "I am a...",
+    "homeowner": "Homeowner",
+    "artisan": "Artisan",
+    "submit": "Create Account",
+    "hasAccount": "Already have an account?",
+    "login": "Login"
+  },
+  "search": {
+  "title": "Find Artisans",
+  "filters": "Filters",
+  "category": "Category",
+  "city": "City",
+  "allCategories": "All Categories",
+  "placeholder": "City or neighborhood",
+  "button": "Search",
+  "results": "artisans found",
+  "noResults": "No artisans found",
+  "verified": "Verified",
+  "yearsExp": "years of experience"
+  },
+  "artisan": {
+    "profile": "Profile",
+    "about": "About",
+    "services": "Services",
+    "reviews": "reviews",
+    "contact": "Contact",
+    "bookNow": "Book Now",
+    "sendMessage": "Send Message",
+    "yearsExperience": "years experience",
+    "interventionZones": "intervention zones",
+    "noReviews": "No reviews yet",
+    "noDescription": "No description yet.",
+    "notFound": "Artisan not found",
+    "closeChat": "Close Chat",
+    "reviewsTitle": "Reviews"
+  },
+  "language": {
+    "title": "Language",
+    "en": "English",
+    "fr": "French",
+    "ar": "Arabic"
+  }
+}
+

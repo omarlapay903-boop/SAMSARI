@@ -1,0 +1,5 @@
+﻿content = open('app/[locale]/page.tsx','r',encoding='utf-8').read()
+content = content.replace('            </div>\n          </div>\n        </section>\n\n        {/* Trust */}', '            </div>\n          </div>\n          </div>\n        </section>\n\n        {/* Trust */}')
+content = content.replace('              <p className="text-olive">{t("trust.paymentsDesc")}</p>\n            </div>\n          </div>', '              <p className="text-olive">{t("trust.paymentsDesc")}</p>\n            </div>\n            </div>\n          </div>')
+open('app/[locale]/page.tsx','w',encoding='utf-8').write(content)
+print('fixed')

@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  role          String    // particulier, artisan, admin
+  firstName     String
+  lastName      String
+  phone         String?
+  avatarUrl     String?
+  emailVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  artisan       Artisan?
+  documents     Document[]
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  serviceRequests  ServiceRequest[] @relation("ClientRequests")
+  reviewsGiven     Review[] @relation("Reviewer")
+  reviewsReceived  Review[] @relation("TargetUser")
+}
+
+model Artisan {
+  userId           String   @id
+  companyName      String?
+  siret            String?
+  description      String?
+  yearsExperience  Int      @default(0)
+  isVerified       Boolean  @default(false)
+  verifiedAt       DateTime?
+  avgRating        Float    @default(0)
+  totalReviews     Int      @default(0)
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories       ArtisanCategory[]
+  interventionZones InterventionZone[]
+  quotes           Quote[]
+  bookings         Booking[] @relation("ArtisanBookings")
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  iconUrl  String?
+
+  artisans ArtisanCategory[]
+  requests ServiceRequest[]
+}
+
+model ArtisanCategory {
+  artisanId  String
+  categoryId String
+
+  artisan    Artisan  @relation(fields: [artisanId], references: [userId], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([artisanId, categoryId])
+}
+
+model InterventionZone {
+  id        String  @id @default(uuid())
+  artisanId String
+  city      String
+  latitude  Float
+  longitude Float
+  radiusKm  Int     @default(50)
+
+  artisan   Artisan @relation(fields: [artisanId], references: [userId], onDelete: Cascade)
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String   // diploma, certificate, professional_card, work_photo
+  fileUrl     String
+  isValidated Boolean  @default(false)
+  uploadedAt  DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ServiceRequest {
+  id          String   @id @default(uuid())
+  clientId    String
+  categoryId  String
+  title       String
+  description String
+  photos      String   @default("[]") // JSON array
+  budgetMin   Float?
+  budgetMax   Float?
+  urgency     String   @default("normal") // low, normal, urgent
+  status      String   @default("open") // open, closed, completed
+  city        String
+  latitude    Float?
+  longitude   Float?
+  createdAt   DateTime @default(now())
+
+  client      User     @relation("ClientRequests", fields: [clientId], references: [id], onDelete: Cascade)
+  category    Category @relation(fields: [categoryId], references: [id])
+  quotes      Quote[]
+}
+
+model Quote {
+  id                String   @id @default(uuid())
+  requestId         String
+  artisanId         String
+  amount            Float
+  description       String
+  estimatedDuration String?
+  status            String   @default("pending") // pending, accepted, rejected
+
+  request           ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  artisan           Artisan        @relation(fields: [artisanId], references: [userId], onDelete: Cascade)
+  booking           Booking?
+}
+
+model Booking {
+  id            String   @id @default(uuid())
+  quoteId       String   @unique
+  clientId      String
+  artisanId     String
+  scheduledDate DateTime
+  status        String   @default("scheduled") // scheduled, in_progress, completed, cancelled
+  address       String
+  notes         String?
+
+  quote         Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  artisan       Artisan  @relation("ArtisanBookings", fields: [artisanId], references: [userId])
+  payment       Payment?
+  review        Review?
+}
+
+model Payment {
+  id                    String   @id @default(uuid())
+  bookingId             String   @unique
+  method                String   // card, paypal, on_site
+  stripePaymentIntentId String?
+  paypalOrderId         String?
+  amount                Float
+  commission            Float    @default(0)
+  artisanPayout         Float    @default(0)
+  status                String   @default("pending") // pending, completed, failed, refunded
+
+  booking               Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  senderId   String
+  receiverId String
+  requestId  String?
+  content    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id           String   @id @default(uuid())
+  bookingId    String   @unique
+  reviewerId   String
+  targetUserId String
+  rating       Int
+  comment      String?
+  createdAt    DateTime @default(now())
+
+  booking      Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  reviewer     User     @relation("Reviewer", fields: [reviewerId], references: [id], onDelete: Cascade)
+  targetUser   User     @relation("TargetUser", fields: [targetUserId], references: [id], onDelete: Cascade)
+}
+

@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-sand text-dark font-lato;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair text-deep-blue;
+  }
+}
+
+@layer components {
+  .btn-glass {
+    @apply backdrop-blur-lg bg-white/30 border border-white/40 shadow-lg text-deep-blue rounded-lg;
+    @apply hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 transition-transform duration-300;
+  }
+  .btn-glass-dark {
+    @apply backdrop-blur-lg bg-deep-blue/40 border border-white/30 shadow-lg text-white rounded-lg;
+    @apply hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 transition-transform duration-300;
+  }
+}
+
+@layer utilities {
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fadeIn 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeIn 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
